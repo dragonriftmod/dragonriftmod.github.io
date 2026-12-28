@@ -1,0 +1,233 @@
+/* Dragonrift. The codex of someone who came back: dark stone, stepped gates, and one light for every realm. */
+
+/* ---- Letters ---- */
+@font-face { font-family: Cinzel; src: url(fonts/cinzel-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212 }
+@font-face { font-family: Cinzel; src: url(fonts/cinzel-latin-ext.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF }
+@font-face { font-family: Inter; src: url(fonts/inter-latin.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212 }
+@font-face { font-family: Inter; src: url(fonts/inter-latin-ext.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF }
+/* As wide and as high as the real ones, so that nothing jumps when those arrive */
+@font-face { font-family: "Cinzel Stand-in"; src: local("Georgia"), local("Times New Roman"); size-adjust: 118%; ascent-override: 82.7%; descent-override: 31.4%; line-gap-override: 0% }
+@font-face { font-family: "Inter Stand-in"; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 107.06%; ascent-override: 90.49%; descent-override: 22.56%; line-gap-override: 0% }
+
+/* ---- Design system ---- */
+:root {
+	--font-head: Cinzel, "Cinzel Stand-in", Georgia, "Times New Roman", serif;
+	--font-body: Inter, "Inter Stand-in", system-ui, "Segoe UI", Arial, sans-serif;
+
+	--night: #08060f; --stone: #120e1c; --slab: #1c1528; --ledge: #281d38;
+	--joint: #35284a; --edge: #7d6c99;
+	--text: #eeeaf5; --muted: #aba3b6; --bright: #fff;
+	--rift: #a855ff; --rift-soft: #d8b4fe; --rift-deep: #7429c9;
+
+	/* The realm. Every page and every card of a dungeon sets its own. */
+	--light: var(--rift); --glow: var(--rift); --ground: #150d24; --focus: 50% 40%;
+
+	--s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem; --s6: 6.5rem;
+	--line: 1px solid var(--joint);
+	--shade: 0 1.2rem 3rem rgb(0 0 0 / .5);
+	--quick: .16s ease-out; --slow: .5s cubic-bezier(.2, .7, .2, 1);
+
+	/* A gate with steps, like the one the egg opens */
+	--k: 12px;
+	--gate: polygon(0 calc(3 * var(--k)), 9% calc(3 * var(--k)), 9% calc(2 * var(--k)), 20% calc(2 * var(--k)), 20% var(--k), 33% var(--k), 33% 0, 67% 0, 67% var(--k), 80% var(--k), 80% calc(2 * var(--k)), 91% calc(2 * var(--k)), 91% calc(3 * var(--k)), 100% calc(3 * var(--k)), 100% 100%, 0 100%);
+	--notch: polygon(0 var(--k), var(--k) var(--k), var(--k) 0, calc(100% - var(--k)) 0, calc(100% - var(--k)) var(--k), 100% var(--k), 100% calc(100% - var(--k)), calc(100% - var(--k)) calc(100% - var(--k)), calc(100% - var(--k)) 100%, var(--k) 100%, var(--k) calc(100% - var(--k)), 0 calc(100% - var(--k)));
+}
+.d1 { --light: #f48a55; --glow: #b8421c; --ground: #1d0f0c; --focus: 60% 16% }
+.d2 { --light: #ecc86f; --glow: #b98324; --ground: #1a140b; --focus: 82% 6% }
+.d3 { --light: #a6d77b; --glow: #4f9a24; --ground: #0c170d; --focus: 57% 0% }
+.d4 { --light: #9bd6fa; --glow: #3b7fc4; --ground: #0b1322; --focus: 67% 0% }
+
+* { box-sizing: border-box }
+html { background: var(--night); color: var(--text); font: 1.0625rem/1.6 var(--font-body); scroll-padding-top: 5rem; -webkit-text-size-adjust: 100% }
+body { margin: 0; overflow-x: clip }
+img, svg { display: block; max-width: 100%; height: auto }
+h1, h2 { font-family: var(--font-head); font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0; color: var(--bright) }
+h1 { font-size: clamp(2.4rem, 1.4rem + 4.2vw, 5rem) }
+h2 { font-size: clamp(1.7rem, 1.2rem + 1.9vw, 2.7rem) }
+h3, h4 { font-weight: 700; line-height: 1.25; margin: 0; color: var(--bright); letter-spacing: -.01em }
+p, ul { margin: .6rem 0; max-width: 66ch }
+ul { padding-left: 1.2rem }
+a { color: var(--rift-soft); text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { color: var(--bright) }
+strong, b { color: var(--bright) }
+:focus-visible { outline: 3px solid var(--rift-soft); outline-offset: 3px }
+main:focus, .entry:focus { outline: none }
+[hidden] { display: none !important }
+.wrap { width: min(100% - 2.5rem, 74rem); margin-inline: auto }
+.lead { text-wrap: pretty; font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); line-height: 1.5; color: var(--bright); max-width: 44ch }
+.small, small { font-size: .875rem; color: var(--muted); font-weight: 400 }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip { position: absolute; left: 1rem; top: -6rem; background: var(--rift-soft); color: var(--night); padding: .7rem 1rem; z-index: 40; font-weight: 700 } .skip:focus { top: .5rem }
+.list { list-style: none; padding: 0; margin: 0; max-width: none }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "ss01" }
+.glyph { width: 1.25rem; height: 1.25rem; fill: currentColor; shape-rendering: crispEdges; flex: none }
+.pixel { image-rendering: pixelated }
+.render { object-fit: contain }
+.face { shape-rendering: crispEdges }
+
+/* ---- Top bar ---- */
+.top { position: sticky; top: 0; z-index: 30; background: var(--night); border-bottom: var(--line) }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem }
+.brand { display: flex; align-items: center; gap: .6rem; min-height: 44px; color: var(--bright); font: 700 1.3rem/1 var(--font-head); text-decoration: none }
+.brand img { width: 34px; height: 34px }
+.top ul { list-style: none; display: flex; margin: 0 -1.1rem 0 0; padding: 0 }
+.top nav a { position: relative; display: flex; align-items: center; min-height: 64px; padding: 0 1.1rem; color: var(--text); text-decoration: none; font-weight: 500 }
+.top nav a::after { content: ""; position: absolute; inset: auto 1.1rem 0; height: 3px; background: var(--rift); transform: scaleX(0); transition: transform var(--quick) }
+.top nav a:hover::after { transform: scaleX(.4) } .top nav a[aria-current]::after, .top nav a.here::after { transform: none }
+.top nav a[aria-current], .top nav a.here { color: var(--bright) }
+
+/* ---- Buttons and small parts ---- */
+.button { --k: 5px; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 52px; padding: .5rem 1.7rem; font-weight: 700; color: var(--bright); background: var(--rift-deep); text-decoration: none; clip-path: var(--notch); transition: background var(--quick) }
+.button:hover { background: #8a3be3 }
+.button.quiet { background: var(--ledge) } .button.quiet:hover { background: #3a2b50 }
+.button:focus-visible { outline-offset: -6px; outline-color: var(--bright) }
+.rift { width: 100%; height: 18px; fill: var(--light); opacity: .9 }
+.tier { font: 700 1rem/1.2 var(--font-head); color: var(--light); white-space: nowrap }
+.art-note { position: absolute; right: .9rem; bottom: .8rem; padding: .1rem .5rem; font-size: .8rem; color: var(--bright); background: rgb(0 0 0 / .62); z-index: 2 }
+.crumbs { font-size: .925rem; color: var(--text) } .crumbs ol { list-style: none; display: flex; align-items: center; flex-wrap: wrap; margin: 0; padding: 0 } .crumbs li + li::before { content: "/"; margin: 0 .6rem; color: var(--edge) } .crumbs a { color: var(--text); display: inline-block; padding: .55rem 0 }
+.chance { font-weight: 700; color: var(--light); font-variant-numeric: tabular-nums }
+
+/* ---- Footer ---- */
+footer { margin-top: var(--s6); padding-bottom: var(--s3); background: linear-gradient(var(--night), var(--stone)) }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 2rem; padding-top: 1.4rem } footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; margin: 0; padding: 0 } footer a { display: inline-block; padding: .6rem 0; color: var(--text) }
+
+/* ---- Home ---- */
+.hero { position: relative; display: grid; align-items: center; min-height: min(calc(100svh - 11.5rem), 50rem); overflow: hidden; background: #020106 }
+.hero picture, .hero picture img { position: absolute; inset: 0; width: 100%; height: 100% } .hero picture img { object-fit: cover; object-position: 50% 58% }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #050309 4%, rgb(5 3 9 / .82) 34%, rgb(5 3 9 / 0) 62%), linear-gradient(0deg, var(--night), rgb(8 6 15 / 0) 26%) }
+.hero .wrap { position: relative; z-index: 2; padding-block: var(--s4) } .hero h1 { max-width: 9.5em; font-size: clamp(2.6rem, 1.5rem + 3.5vw, 4.7rem) }
+.hero .lead { margin: 1.3rem 0 1.6rem } .hero .acts { display: flex; flex-wrap: wrap; gap: .8rem; max-width: none }
+.status { display: flex; align-items: center; gap: .65rem; font-size: .95rem; color: var(--text); margin-top: 1.4rem } .status::before { content: ""; width: .6rem; height: .6rem; background: var(--rift); flex: none }
+.pulse { position: absolute; z-index: 1; left: 57%; top: 34%; width: 24vw; aspect-ratio: 3/4; background: radial-gradient(closest-side, rgb(168 85 255 / .32), transparent); animation: breathe 7s ease-in-out infinite alternate; pointer-events: none }
+@keyframes breathe { from { opacity: .35 } to { opacity: 1 } }
+
+.marks { border-block: var(--line); background: var(--stone) } .marks ul { display: grid; grid-template-columns: repeat(4, 1fr) }
+.marks li { padding: 1.4rem 1.5rem; display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 0 1rem; line-height: 1.35 } .marks li + li { border-left: var(--line) } .marks li:first-child { padding-left: 0 }
+.marks .glyph { align-self: center; width: 2.1rem; height: 2.1rem; color: var(--rift); grid-row: span 2 } .marks b { font-size: 1.12rem } .marks span { font-size: .925rem; color: var(--muted) }
+
+.part { margin-top: var(--s6) } .part > header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .6rem 2rem; margin-bottom: var(--s4) } .part > header p { margin: .5rem 0 0 }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; counter-reset: step }
+.steps li { counter-increment: step; position: relative } .steps li:nth-child(even) { margin-top: 2.6rem }
+.steps .shot { clip-path: var(--gate); aspect-ratio: 4/5; overflow: hidden } .steps img { width: 100%; height: 100%; object-fit: cover }
+.steps h3 { font: 700 1.3rem/1.2 var(--font-head); margin-top: 1rem; display: flex; gap: .7rem } .steps h3::before { content: counter(step, upper-roman); color: var(--rift); min-width: 1.6rem } .steps p { margin: .3rem 0 0; font-size: 1rem; color: var(--muted) }
+
+/* Four gates side by side. The one you look at opens. */
+.gates { display: flex; gap: .7rem; height: 35rem }
+.gates li { flex: 1 1 0; min-width: 0; transition: flex-grow var(--slow) } .gates li:hover, .gates li:focus-within { flex-grow: 1.55 }
+.gate { position: relative; display: block; height: 100%; clip-path: var(--gate); color: var(--text); text-decoration: none; background: var(--ground); --k: 16px }
+.gate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus) }
+.gate::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--ground) 7%, transparent 52%); border-bottom: 5px solid var(--light) }
+.gate div { position: absolute; z-index: 1; left: 1.4rem; right: 1rem; bottom: 1.5rem; min-width: 11.5rem } .gate h3 { font: 700 clamp(1.25rem, 1.9vw, 1.65rem)/1.15 var(--font-head) } .gate p { margin: .35rem 0 0; font-size: .95rem }
+.gate:focus-visible { outline: 3px solid var(--bright); outline-offset: -8px }
+
+.doors { display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.4rem }
+.door { position: relative; display: grid; align-content: end; min-height: 25rem; padding: 2rem; text-decoration: none; color: var(--text); background: var(--stone); overflow: hidden; border-bottom: 4px solid var(--rift) }
+.door h2 { position: relative } .door p { position: relative; margin: .4rem 0 0; max-width: 34ch } .door:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em }
+.door .line { position: absolute; inset: 1.5rem 1rem 8.6rem 1rem; display: flex; align-items: end; justify-content: space-between } .door .line img { height: 100%; min-width: 0; flex: 0 0 34%; margin-inline: -4.5%; object-fit: contain; object-position: 50% 100%; transition: transform var(--slow) } .door:hover .line img { transform: translateY(-4px) }
+.door.beasts { background: radial-gradient(60% 55% at 50% 48%, #3a2359, transparent), var(--stone) }
+.door .page { position: absolute; left: 50%; translate: -50% 0; top: 1.4rem; width: auto; height: calc(100% - 10rem); object-fit: contain; transition: transform var(--slow) } .door:hover .page { transform: translateY(-4px) } .door.wiki { background: radial-gradient(60% 55% at 50% 42%, #3a2359, transparent), var(--stone) }
+
+/* ---- Wiki: the way down ---- */
+.pagehead { padding: var(--s5) 0 var(--s4); background: radial-gradient(50rem 100% at 18% 0, #24133f, transparent) } .pagehead .lead { margin-bottom: 0; max-width: 60ch }
+.way-note { text-align: right; max-width: none; margin: 0 0 .6rem } .way { position: relative; display: grid; gap: 1.6rem } .way::before { content: ""; position: absolute; left: 2.35rem; top: 2rem; bottom: 2rem; width: 4px; background: linear-gradient(#f48a55 5%, #ecc86f 32%, #a6d77b 55%, #9bd6fa 78%, var(--joint) 94%) }
+.way > li { position: relative; padding-left: 6.4rem }
+.way .stone { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 5rem; height: 5rem; display: grid; place-items: center; font: 700 1.6rem/1 var(--font-head); color: var(--light); background: var(--ground); --k: 6px; clip-path: var(--notch) }
+.realm { position: relative; display: grid; align-items: end; min-height: 25rem; color: var(--text); text-decoration: none; overflow: hidden; background: var(--ground); border: 1px solid transparent; outline-offset: 4px; transition: border-color var(--quick) }
+.realm img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); transition: transform var(--slow) } .realm:hover img { transform: scale(1.025) } .realm:hover { border-color: var(--light) }
+.realm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ground) 3%, color-mix(in srgb, var(--ground) 78%, transparent) 34%, transparent 66%), linear-gradient(0deg, var(--ground), transparent 40%) }
+.realm div { position: relative; z-index: 1; padding: 2rem; max-width: 34rem } .realm h2 { margin: .3rem 0 .5rem } .realm p { margin: .3rem 0 } .realm .rules { margin-top: 1rem; color: var(--light); font-weight: 600 } .realm .rules span { color: var(--muted); font-weight: 400 } .realm .go { display: inline-block; margin-top: .9rem; color: var(--bright); font-weight: 700; border-bottom: 2px solid var(--light) }
+.unknown { --light: var(--edge); --ground: #0e0b16; display: grid; place-content: center; justify-items: center; gap: .5rem; min-height: 11rem; border: 1px dashed var(--joint); color: var(--muted); background: repeating-linear-gradient(0deg, #0d0a15 0 22px, #110d1b 22px 24px) } .unknown .glyph { width: 2rem; height: 2rem }
+
+/* ---- A dungeon ---- */
+.cover { position: relative; display: grid; align-items: end; min-height: min(80svh, 46rem); background: var(--ground); overflow: hidden }
+.cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus) }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--night) 1%, transparent 48%), linear-gradient(72deg, rgb(8 6 15 / .9) 8%, rgb(8 6 15 / .55) 30%, transparent 56%) }
+.cover .wrap { position: relative; z-index: 1; padding: var(--s4) 0 var(--s4) } .cover h1 { margin: .4rem 0 .7rem; max-width: 9em } .cover .tier { font-size: 1.4rem } .cover .lead { margin: 0 }
+.sections { position: sticky; top: 4rem; z-index: 20; background: var(--stone); border-block: var(--line) } .sections ul { list-style: none; display: flex; margin: 0; padding: 0; max-width: none; overflow-x: auto; scrollbar-width: none } .sections ul::-webkit-scrollbar { display: none }
+.sections a { display: flex; align-items: center; min-height: 48px; padding: 0 .95rem; white-space: nowrap; color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 500; box-shadow: none } .sections li:first-child a { padding-left: 0 } .sections a:hover { color: var(--bright) } .sections a[aria-current] { color: var(--light); box-shadow: inset 0 -3px var(--light) } .sections a:focus-visible { outline-offset: -4px }
+.realmpage { background: radial-gradient(70rem 46rem at 85% 8rem, color-mix(in srgb, var(--glow) 15%, transparent), transparent), radial-gradient(60rem 60rem at 0 60rem, color-mix(in srgb, var(--glow) 9%, transparent), transparent) } .realmpage section { scroll-margin-top: 3.6rem; margin-top: var(--s6) } .realmpage section:first-child { margin-top: 0; padding-top: var(--s5) }
+.head { margin-bottom: var(--s3) } .head h2 { display: flex; align-items: center; gap: 1.2rem } .head h2::after { content: ""; flex: 1; height: 7px; border-top: 1px solid color-mix(in srgb, var(--light) 55%, transparent); border-bottom: 1px solid var(--joint) } .head p { margin: .5rem 0 0; color: var(--muted) }
+
+.boss-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) 1fr; align-items: center; gap: 0 2.5rem; background: linear-gradient(100deg, var(--ground), var(--stone) 75%); border-left: 5px solid var(--light); margin-top: 3rem }
+.boss-card .stage { position: relative; align-self: stretch; display: grid; place-items: end center; background: radial-gradient(closest-side at 50% 55%, color-mix(in srgb, var(--glow) 62%, transparent), transparent) } .boss-card .stage img { width: min(31rem, 100%); margin: -3rem 0 1rem; filter: drop-shadow(0 1.2rem 1.4rem rgb(0 0 0 / .55)) }
+.boss-card .words { padding: 2.2rem 2.2rem 2.2rem 0 } .boss-card h3 { font: 700 clamp(1.9rem, 1.2rem + 2.2vw, 3.1rem)/1.08 var(--font-head) } .boss-card .kind { color: var(--light); font-weight: 600; margin: 0 0 .4rem } .boss-card .short { font-size: 1.15rem; line-height: 1.5; margin: .8rem 0 1.2rem }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--joint); border: var(--line); margin: 1rem 0 1.4rem } .stats li { display: grid; grid-template-columns: auto 1fr; gap: 0 .8rem; align-items: center; align-content: center; background: var(--stone); padding: .8rem .9rem; margin: 0 } .stats li:last-child:nth-child(odd) { grid-column: 1 / -1 } .stats .glyph { grid-row: span 2; width: 1.6rem; height: 1.6rem; color: var(--light) } .stats b { font-size: 1.25rem; line-height: 1.25; font-variant-numeric: tabular-nums } .stats span { font-size: .85rem; line-height: 1.35; color: var(--muted) }
+
+.minis { display: grid; gap: 1.1rem; margin-top: 1.4rem } .mini { display: grid; grid-template-columns: 17rem 1fr; align-items: center; gap: 1.8rem; color: var(--text); text-decoration: none; background: var(--slab); min-height: 13rem; overflow: hidden } .mini .figure { align-self: stretch; padding: .7rem } .mini .render { max-height: 12.4rem } .mini .many .render { flex: 0 0 52%; margin-inline: -9% } .mini h3 { font: 700 1.6rem/1.15 var(--font-head) } .mini p { margin: .35rem 0; padding-right: 1.4rem }
+.kind { font-size: .9rem; color: var(--light); font-weight: 600 }
+.figure { display: grid; place-items: center; min-width: 0; background: radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--glow) 38%, #17111f), var(--ground) 74%) } .many { display: flex; justify-content: center; align-items: center } .many .render { min-width: 0; flex: 0 1 auto; width: calc(100% / var(--n)); } .many.four { flex-wrap: wrap } .many.four .render { width: 50% }
+.gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.1rem; margin-top: 1.4rem } .gallery li { grid-column: span var(--w) } .gallery a { display: grid; grid-template-rows: auto 1fr; height: 100%; color: var(--text); text-decoration: none; background: var(--stone) } .gallery .figure { height: 14.5rem; padding: 1rem } .gallery .render { height: 12.5rem; width: 100% } .gallery .four .render { height: 6.2rem } .gallery .many:not(.four) .render { flex: 0 0 62%; margin-inline: -8% } .gallery .words { padding: 1rem 1.1rem 1.2rem } .gallery h3 { font-size: 1.15rem } .gallery p { margin: .25rem 0 0; font-size: .97rem; line-height: 1.5 } .gallery .kind { color: var(--muted); font-weight: 500 }
+.gallery .render, .mini .render, .tile .render { transition: transform var(--slow) } a:hover > .figure .render { transform: scale(1.05) } .gallery a:hover h3, .mini:hover h3 { text-decoration: underline; text-decoration-color: var(--light); text-underline-offset: .22em }
+.helper-card { margin-top: 1.4rem; display: grid; grid-template-columns: 10rem 1fr; align-items: center; gap: 1.5rem; color: var(--text); text-decoration: none; border: 1px dashed color-mix(in srgb, var(--light) 60%, transparent); padding: .7rem 1.4rem .7rem .7rem; max-width: 40rem } .helper-card .render { height: 8rem } .helper-card h3 { font-size: 1.2rem } .helper-card p { margin: .15rem 0 }
+
+/* ---- Rewards ---- */
+.relic { display: grid; grid-template-columns: 24rem 1fr; align-items: center; background: var(--stone) } .relic .shrine { position: relative; display: grid; place-items: center; height: 24rem; background: radial-gradient(closest-side, color-mix(in srgb, var(--light) 34%, transparent), transparent 88%), var(--ground); --k: 18px; clip-path: var(--gate) } .relic .shrine img { width: 192px; height: 192px } .relic .shrine::after { content: ""; position: absolute; left: 24%; right: 24%; bottom: 0; height: 2.6rem; background: linear-gradient(90deg, transparent 0 12%, var(--ledge) 12% 88%, transparent 88%) 0 0/100% 50% no-repeat, linear-gradient(var(--slab), var(--slab)) 0 100%/100% 50% no-repeat }
+.relic .words { padding: 2rem 3rem } .relic h3 { font: 700 clamp(1.8rem, 1.2rem + 2vw, 2.8rem)/1.1 var(--font-head) } .relic .does { font-size: 1.2rem; line-height: 1.5; margin: .8rem 0 1.6rem } .relic .odds { display: flex; align-items: baseline; gap: .8rem } .relic .odds .chance { font-size: 2.8rem; line-height: 1 } .only { color: var(--light); font-weight: 600; margin: 0 0 .4rem }
+.gear { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 0 3rem } .gear li { display: grid; grid-template-columns: 4.6rem 1fr auto; gap: 1.1rem; align-items: center; padding: 1rem 0; border-bottom: var(--line) } .gear .slot { display: grid; place-items: center; width: 4.6rem; height: 4.6rem; background: var(--ground); border: var(--line) } .slot img { width: 48px; height: 48px } .gear h3 { font-size: 1.1rem } .gear p { margin: .15rem 0 0; font-size: .97rem; line-height: 1.45; color: var(--text) } .gear .chance { font-size: 1.45rem }
+.books { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.2rem } .books li { display: grid; grid-template-columns: 4rem 1fr; gap: 0 1.3rem; padding: 1.4rem; background: linear-gradient(120deg, #26143f, var(--stone) 65%) } .books .face { width: 4rem } .books h3 { font: 700 1.4rem/1.2 var(--font-head) } .books p { margin: .3rem 0 .9rem } .levels { grid-column: 2; display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; margin: 0 } .levels div { display: flex; align-items: baseline; gap: .55rem } .levels dt { font: 700 1.05rem/1 var(--font-head); color: var(--rift-soft) } .levels dd { margin: 0; font-weight: 700; font-size: 1.15rem; color: var(--bright); font-variant-numeric: tabular-nums }
+.oddsline { display: grid; grid-template-columns: auto 1fr; gap: .2rem 1.3rem; align-items: center; margin: 0 0 1.4rem; max-width: 58rem } .oddsline .chance { font-size: 2.5rem; line-height: 1 } .oddsline p { margin: 0 } .oddsline .first { color: var(--bright); font-weight: 600 }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.4rem, 1fr)); gap: 1rem } .cards li { display: grid; grid-template-rows: auto auto 1fr; justify-items: center; text-align: center; padding: 1.3rem .9rem 1.1rem; background: linear-gradient(var(--ledge), var(--stone) 48%); --k: 8px; clip-path: var(--notch) } .cards img { width: 80px; height: 80px } .cards h3 { margin-top: .8rem; font-size: 1.05rem } .cards p { margin: .35rem 0 0; font-size: .92rem; line-height: 1.45; color: var(--text) }
+.trinkets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--joint); border: var(--line) } .trinkets li { display: grid; grid-template-columns: 48px 1fr; gap: 1.1rem; align-items: center; padding: 1.2rem; background: var(--stone) } .trinkets h3 { font-size: 1.05rem } .trinkets p { margin: .1rem 0 0; font-size: .95rem; line-height: 1.45 }
+.decor { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1.6rem 1.2rem } .decor .figure { height: 9.5rem } .decor .render { height: 8rem; width: 8rem } .decor h3 { font-size: 1.05rem; margin-top: .7rem } .decor p { margin: .15rem 0 0; font-size: .95rem; line-height: 1.45 } .decor .chance { font-size: 1.1rem }
+.always { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0 0 2rem } .always li { display: flex; align-items: baseline; gap: .6rem; padding: .7rem 1.1rem; background: var(--slab); border-left: 4px solid var(--light) } .always b { font-size: 1.05rem } .always .sure { color: var(--light); font-weight: 600; font-size: .9rem }
+.tables { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; align-items: start } .tables details { border-top: var(--line) } .tables summary { font-weight: 700; font-size: 1.1rem; color: var(--bright) }
+.goods { width: 100%; border-collapse: collapse; font-size: .97rem } .goods th, .goods td { text-align: left; padding: .5rem .5rem .5rem 0; border-top: var(--line); font-weight: 400; vertical-align: middle } .goods thead th { color: var(--muted); font-size: .875rem; border: 0 } .goods .q { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; width: 5rem } .goods .p { width: 9.5rem; padding-right: 0; font-variant-numeric: tabular-nums; color: var(--bright) } .odd { display: grid; grid-template-columns: 3.3rem 1fr; align-items: center; gap: .6rem } .odd i { display: block; height: 6px; background: linear-gradient(90deg, var(--light) var(--w), var(--ledge) var(--w)) } .goods button { font: inherit; color: inherit; background: none; border: 0; padding: .5rem 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: .25em } .goods button:hover { color: var(--bright) } .goods [aria-sort] button { color: var(--light) } .goods [aria-sort=descending] button::after { content: " \2193" } .goods [aria-sort=ascending] button::after { content: " \2191" }
+
+summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; gap: .8rem; list-style: none } summary::-webkit-details-marker { display: none } summary::after { content: ""; width: .55rem; height: .55rem; flex: none; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); margin-left: auto; margin-right: .3rem; transition: transform var(--quick) } details[open] > summary::after { transform: rotate(225deg) }
+
+.near { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: var(--s6) } .near a { position: relative; display: grid; align-content: end; min-height: 12rem; padding: 1.4rem 1.6rem; color: var(--text); text-decoration: none; overflow: hidden; background: var(--ground); isolation: isolate } .near a.next { grid-column: 2; text-align: right } .near img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus) } .near a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--ground) 12%, transparent 95%) } .near b { font: 700 1.5rem/1.2 var(--font-head) } .near a:hover b { text-decoration: underline; text-underline-offset: .2em } .near span { color: var(--light); font-weight: 600 }
+
+/* ---- Bestiary ---- */
+.finder { display: grid; grid-template-columns: minmax(14rem, 20rem) 1fr; gap: 1rem 2rem; align-items: start; margin-bottom: 1.6rem } .finder label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .35rem } .finder input { width: 100%; min-height: 50px; padding: 0 1rem; font: inherit; color: var(--bright); background: var(--stone); border: 1px solid var(--edge); border-radius: 0 } .finder input::placeholder { color: var(--muted) } .finder .sets { display: flex; flex-wrap: wrap; gap: .8rem 2rem }
+.set { display: flex; flex-wrap: wrap; gap: .3rem; border: 0; padding: 0; margin: 0; min-width: 0 } .set legend { font-weight: 600; font-size: .95rem; margin-bottom: .35rem; padding: 0 } .set button { min-height: 44px; padding: 0 .9rem; font: inherit; font-size: .95rem; color: var(--text); background: var(--slab); border: 0; cursor: pointer; border-bottom: 3px solid transparent } .set button:hover { background: var(--ledge) } .set button[aria-pressed=true] { color: var(--bright); background: var(--ledge); border-color: var(--light) }
+.found { min-height: 1.6rem; margin: 0 0 .8rem; color: var(--muted); font-size: .95rem }
+.index h2 { font-size: 1.5rem; display: flex; align-items: baseline; gap: .8rem; margin: 2.4rem 0 1rem } .index section:first-of-type h2 { margin-top: 0 }
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; gap: .7rem } .tile { display: grid; grid-template-rows: 1fr auto; height: 100%; color: var(--text); text-decoration: none; background: var(--stone); border-bottom: 3px solid transparent; transition: border-color var(--quick) } .tile:hover { border-color: var(--light) } .tile .figure { height: 8.4rem; padding: .6rem } .tile .render { height: 7.2rem; width: 100% } .tile .four .render { height: 3.5rem } .tile .words { padding: .6rem .7rem .7rem; line-height: 1.3 } .tile b { display: block; font-size: .98rem } .tile span { font-size: .85rem; color: var(--muted) }
+.tiles .is-boss { grid-column: span 2; grid-row: span 2 } .tiles .is-boss .tile { background: var(--ground); border-color: var(--light) } .tiles .is-boss .figure { height: auto; min-height: 17rem } .tiles .is-boss .render { height: 18rem } .tiles .is-boss b { font: 700 1.4rem/1.2 var(--font-head) } .tiles .is-boss span { color: var(--light); font-weight: 600 }
+.tiles .is-mini-boss { grid-column: span 2 } .tiles .is-mini-boss .tile { background: var(--slab) } .tiles .is-mini-boss b { font: 700 1.12rem/1.25 var(--font-head) } .tiles .is-mini-boss span { color: var(--light) } .is-helper .tile { background: none; outline: 1px dashed var(--joint); outline-offset: -1px } .tiles .is-helper span { color: var(--light) }
+
+/* An entry opens when its address is called: a link does it, no script needed. */
+main:has(.entry:target) :is(.pagehead, .index) { display: none }
+.entry { display: none; scroll-margin-top: 4rem; background: var(--ground); border-top: 5px solid var(--light) } .entry:target { display: block }
+.entry .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.4rem; border-bottom: var(--line) } .entry .bar a { display: flex; align-items: center; min-height: 52px; color: var(--text); font-size: .95rem } .entry .bar div { display: flex; flex-wrap: wrap; gap: 0 1.4rem }
+.spread { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 3rem; padding: 2.5rem 0 4rem } .is-boss .spread { grid-template-columns: minmax(0, 32rem) minmax(0, 1fr) }
+.portrait { position: sticky; top: 5.5rem; align-self: start } .portrait .figure { min-height: 24rem; padding: 1rem; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 60%, transparent), transparent) } .portrait .render { max-height: 26rem } .portrait .many:not(.four) .render { flex: 0 0 58%; margin-inline: -11% } .is-boss .portrait .figure { min-height: 34rem } .is-boss .portrait .render { max-height: 38rem; width: 100%; filter: drop-shadow(0 1.4rem 1.4rem rgb(0 0 0 / .5)) }
+.entry h2 { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem) } .entry .short { font-size: 1.2rem; line-height: 1.5; color: var(--bright); margin: 1rem 0 1.2rem } .entry .where { margin: .5rem 0 0; color: var(--light); font-weight: 600 } .entry h3 { font: 700 1.45rem/1.2 var(--font-head); margin: 2.2rem 0 .6rem } .entry .note { color: var(--muted); font-size: .95rem; margin-top: 0 }
+.numbers { border-collapse: collapse; margin: 1rem 0; width: 100%; max-width: 38rem; background: var(--stone) } .numbers th, .numbers td { text-align: left; font-weight: 500; padding: .65rem 1rem; border-bottom: var(--line) } .numbers thead th { color: var(--muted); font-size: .875rem } .numbers thead .glyph { display: inline-block; vertical-align: -.25em; margin-right: .5rem; color: var(--light) } .numbers td { font-weight: 700; color: var(--bright); font-variant-numeric: tabular-nums; white-space: nowrap }
+.attacks li { display: grid; grid-template-columns: 7.2rem 1fr; gap: .2rem 1.3rem; padding: 1rem 0; border-top: var(--line) } .attacks .hit { font-weight: 700; color: var(--light); font-size: 1.45rem; line-height: 1.15; font-variant-numeric: tabular-nums } .attacks .hit small { display: block; color: var(--text); font-size: .85rem; line-height: 1.35 } .attacks h4 { font-size: 1.1rem } .attacks p { margin: .2rem 0 0 }
+.phase { margin: 2.6rem 0 0; padding: 1.5rem 1.6rem .4rem; background: color-mix(in srgb, var(--glow) 17%, var(--stone)); border-top: 3px solid var(--light) } .phase h3 { display: flex; align-items: center; gap: .8rem; margin-top: 0 } .phase .glyph { width: 1.7rem; height: 1.7rem; color: var(--light) }
+.spoiler { margin: 2rem 0 0; background: var(--night); border: 1px solid var(--edge) } .spoiler summary { min-height: 60px; padding: .4rem 1.2rem; font-weight: 700; color: var(--bright) } .spoiler summary .glyph { color: var(--light) } .spoiler summary:hover { background: var(--stone) } .spoiler > div { padding: .3rem 1.2rem 1.1rem; border-top: var(--line) }
+
+/* ---- Smaller screens ---- */
+@media (max-width: 64rem) {
+	.gallery { grid-template-columns: 1fr 1fr } .gallery li { grid-column: auto }
+	.steps { grid-template-columns: 1fr 1fr } .steps .shot { aspect-ratio: 4/3 }
+	.gates { height: auto; display: grid; grid-template-columns: 1fr 1fr } .gate { height: 26rem }
+	.marks ul { grid-template-columns: 1fr 1fr } .marks li { padding: 1.1rem 1rem 1.1rem 0 } .marks li:nth-child(odd) { border-left: 0 } .marks li:nth-child(even) { padding-left: 1.2rem } .marks li:nth-child(n+3) { border-top: var(--line) }
+	.trinkets { grid-template-columns: 1fr 1fr } .tables { grid-template-columns: 1fr; gap: 1.5rem }
+	.relic { grid-template-columns: 17rem 1fr } .relic .shrine { height: 19rem } .relic .shrine img { width: 144px; height: 144px } .relic .words { padding: 1.5rem 2rem }
+	.boss-card .stage { place-items: center } .boss-card .stage img { margin-top: 0; width: min(31rem, 118%); max-width: none }
+	.finder { grid-template-columns: 1fr } .tiles { grid-template-columns: repeat(4, 1fr) }
+	.spread, .is-boss .spread { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 1rem } .portrait { position: static } .portrait .figure, .is-boss .portrait .figure { min-height: 0 } .portrait .render { max-height: 19rem } .is-boss .portrait .render { max-height: 26rem } .portrait .many:not(.four) .render { flex: 0 0 58%; margin-inline: -11% }
+}
+@media (max-width: 45rem) {
+	:root { --s5: 2.8rem; --s6: 4.2rem; --k: 9px } .wrap { width: calc(100% - 2rem) }
+	.top .wrap { gap: .3rem } .top ul { margin-right: -.35rem } .brand { font-size: 1.05rem; gap: .45rem } .brand img { width: 28px; height: 28px } .top nav a { padding: 0 .5rem; font-size: .95rem } .top nav a::after { inset-inline: .5rem }
+	.hero { min-height: 0; align-items: end; padding-top: 70vw } .hero picture { height: 88vw } .hero picture img { object-position: 50% 50% } .hero::before { background: linear-gradient(0deg, var(--night) 100%, transparent) 0 80vw/100% 100% no-repeat, linear-gradient(0deg, var(--night), rgb(8 6 15 / .85) 28%, rgb(8 6 15 / 0)) 0 46vw/100% 34.3vw no-repeat } .hero .wrap { padding-block: 0 2rem } .hero .acts .button { flex: 1 1 100% } .pulse { left: 25%; top: 10vw; width: 50% }
+	.marks li { grid-template-columns: 1fr; gap: .3rem; align-content: start } .marks .glyph { justify-self: start } .marks .glyph { width: 1.7rem; height: 1.7rem; grid-row: auto }
+	.steps { gap: 1.6rem 1rem } .steps li:nth-child(even) { margin-top: 0 } .steps .shot { aspect-ratio: 1 } .steps li:nth-child(1) img { transform: scale(1.75); transform-origin: 48% 84% } .steps li:nth-child(2) img { transform: scale(1.35); transform-origin: 50% 8% } .steps li:nth-child(3) img { transform: scale(1.4); transform-origin: 44% 48% } .steps li:nth-child(4) img { transform: scale(1.2); transform-origin: 50% 42% } .steps h3 { font-size: 1.1rem; gap: .4rem } .steps h3::before { min-width: 0 } .steps p { font-size: .95rem }
+	.gates { grid-template-columns: 1fr } .gate { height: 17rem } .gate img { object-position: 50% 22% } .d3 .gate img, .d4 .gate img, .d2 .gate img { object-position: 50% 4% } .doors { grid-template-columns: 1fr } .door { min-height: 20rem; padding: 1.3rem } .door .line { inset: 1rem .6rem 8rem }
+	.way { gap: 1.2rem } .way::before { display: none } .way > li { padding-left: 0 } .way .stone { top: 0; translate: 0 0; z-index: 2; width: 3.6rem; height: 3.6rem; font-size: 1.25rem } .unknown .stone { display: none } .realm { min-height: 27rem } .realm img { height: 64% ; object-position: 50% 0 } .d2 .realm img { object-position: 78% 0 } .realm::after { background: linear-gradient(0deg, var(--ground) 40%, transparent 68%) } .realm div { padding: 1.3rem }
+	.cover { min-height: 0; padding-top: 66vw } .cover > img { height: 90vw; object-position: var(--focus) } .cover::after { background: linear-gradient(0deg, var(--night) 100%, transparent) 0 90vw/100% 100% no-repeat, linear-gradient(0deg, var(--night), transparent) 0 46vw/100% 44.4vw no-repeat } .cover .wrap { padding: 0 0 2rem } .cover .art-note { bottom: auto; top: .7rem }
+	.sections li:last-child { padding-right: 1.5rem } .sections .wrap { width: 100% } .sections ul { padding-left: 1rem }
+	.boss-card { grid-template-columns: 1fr; margin-top: 2.5rem } .boss-card .stage img { width: 19rem; margin-top: -3rem } .boss-card .words { padding: 0 1.2rem 1.5rem } .stats { grid-template-columns: 1fr 1fr } .stats li { padding: .7rem .65rem; gap: 0 .55rem } .stats b { font-size: 1.1rem } .stats .glyph { width: 1.25rem; height: 1.25rem }
+	.mini { grid-template-columns: 8.5rem 1fr; gap: 1rem; min-height: 9rem } .mini .render { max-height: 9rem } .mini .many { flex-direction: row; padding: .2rem } .mini h3 { font-size: 1.15rem } .mini p { font-size: .97rem; padding-right: .8rem } .mini .words { padding-block: .9rem }
+	.gallery { grid-template-columns: minmax(0, 1fr) } .gallery a { grid-template-columns: 7.6rem minmax(0, 1fr); grid-template-rows: auto } .gallery .figure { height: 100%; min-height: 7.6rem; padding: .4rem } .gallery .render { height: 6.8rem } .gallery .four .render { height: 3.3rem } .gallery .words { padding: .8rem 1rem } .helper-card { grid-template-columns: 7rem 1fr; gap: 1rem } .helper-card .render { height: 6.4rem }
+	.relic { grid-template-columns: 1fr } .relic .shrine { height: 16rem } .relic .words { padding: 1.3rem } .trinkets { grid-template-columns: 1fr } .cards { grid-template-columns: 1fr 1fr; gap: .7rem } .decor { grid-template-columns: 1fr 1fr } .gear li { grid-template-columns: 3.6rem 1fr auto; gap: .9rem } .gear .slot { width: 3.6rem; height: 3.6rem }
+	.oddsline { grid-template-columns: 1fr } .goods .p { width: 6.8rem } .odd { grid-template-columns: 3rem 1fr; gap: .4rem } .near { grid-template-columns: 1fr } .near a.next { grid-column: auto }
+	.tiles { grid-template-columns: 1fr 1fr } .tiles .is-boss .figure { min-height: 13rem } .tiles .is-boss .render { height: 14rem } .set button { flex: 1 1 auto; padding: 0 .75rem } .attacks li { grid-template-columns: 1fr } .attacks .hit small { display: inline } .phase { margin-inline: -1rem; padding-inline: 1rem }
+}
+@media (max-width: 23rem) { .numbers th, .numbers td { padding-inline: .5rem } .stats li { padding-inline: .5rem } .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .gear li { grid-template-columns: 3.6rem minmax(0, 1fr) auto; gap: .6rem } .top .brand img { display: none } .brand { font-size: 1rem } .top nav a { padding: 0 .32rem; font-size: .9rem } .top nav a::after { inset-inline: .32rem } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important } a:hover > .figure .render, .realm:hover img, .door:hover .line img { transform: none } }
+@media print { .entry { display: block; break-before: page } .top, .sections, .finder { position: static } }
