@@ -1,45 +1,15 @@
-﻿// Comfort only: search and filters, sorting, and which section you are in. The site works without this file.
+// Comfort only: opening what a link points at, sorting, and which section you are in. The site works without this file.
 (function () {
 	'use strict';
 	var all = function (what, where) { return Array.from((where || document).querySelectorAll(what)); };
 
-	// ---- Bestiary: search and filters ----
-	var finder = document.querySelector('.finder');
-	if (finder) {
-		var search = finder.querySelector('input'), found = document.querySelector('.found'), tiles = all('.tiles > li'), realms = all('.index section');
-		var chosen = { tier: 'all', kind: 'all' };
-		var plain = function (text) { return text.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ''); };
-		var show = function () {
-			var words = plain(search.value).split(' ').filter(Boolean), count = 0;
-			tiles.forEach(function (tile) {
-				var names = plain(tile.dataset.names);
-				var fits = (chosen.tier === 'all' || tile.dataset.tier === chosen.tier) && (chosen.kind === 'all' || tile.dataset.kind === chosen.kind)
-					&& words.every(function (word) { return names.indexOf(word) >= 0; });
-				tile.hidden = !fits;
-				if (fits) count++;
-			});
-			realms.forEach(function (realm) { realm.hidden = !realm.querySelector('.tiles > li:not([hidden])'); });
-			found.textContent = count === 0 ? 'No creature found. Try a shorter name or another filter.' : count === 1 ? '1 creature' : count + ' creatures';
-		};
-		search.addEventListener('input', show);
-		all('button[data-set]', finder).forEach(function (button) {
-			button.addEventListener('click', function () {
-				chosen[button.dataset.set] = button.dataset.value;
-				all('button[data-set=' + button.dataset.set + ']', finder).forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
-				show();
-			});
-		});
-		finder.hidden = false;
-		show();
-		// Whoever opens an entry goes on reading there, also with a screen reader
-		var arrive = function () {
-			var entry = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-			if (entry && entry.classList.contains('entry')) entry.focus({ preventScroll: true });
-		};
-		window.addEventListener('hashchange', arrive);
-		window.addEventListener('load', arrive);
-	}
-
+	// ---- A link to a creature opens it ----
+	var arrive = function () {
+		var one = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+		if (one && one.tagName === 'DETAILS') { one.open = true; one.scrollIntoView(); }
+	};
+	window.addEventListener('hashchange', arrive);
+	window.addEventListener('load', arrive);
 	// ---- Dungeon: sort the tables ----
 	all('.goods').forEach(function (table) {
 		var body = table.tBodies[0], heads = all('thead th', table);
